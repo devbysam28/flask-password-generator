@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CipherVault - Secure Password Generator</title>
+    <!-- Google Fonts for Sleek Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean, functional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved text-accent"></i>
+                <h1>CipherVault</h1>
+            </div>
+            <p class="subtitle">Generate strong, cryptographically secure passwords instantly.</p>
+        </header>
+
+        <main class="generator-card">
+            <!-- Output Display Panel -->
+            <div class="output-panel">
+                <input type="text" id="password-display" readonly placeholder="Click GENERATE" aria-label="Generated Password">
+                <button id="copy-btn" class="icon-btn" title="Copy to clipboard" disabled>
+                    <i class="fa-regular fa-copy"></i>
+                    <span class="tooltip">Copied!</span>
+                </button>
+            </div>
+
+            <!-- Strength Meter Indicator -->
+            <div class="strength-meter-container">
+                <div class="strength-bar-wrapper">
+                    <div class="strength-bar" id="strength-bar"></div>
+                </div>
+                <div class="strength-meta">
+                    <span class="strength-label">Strength: <strong id="strength-text">Not Generated</strong></span>
+                    <span id="strength-feedback" class="feedback-text"></span>
+                </div>
+            </div>
+
+            <!-- Configuration Options Form -->
+            <div class="options-container">
+                <!-- Length Slider Block -->
+                <div class="option-group slider-group">
+                    <div class="slider-header">
+                        <label for="length-slider">Password Length</label>
+                        <span id="length-val" class="length-badge">16</span>
+                    </div>
+                    <div class="slider-wrapper">
+                        <input type="range" id="length-slider" min="6" max="64" value="16" step="1">
+                    </div>
+                </div>
+
+                <!-- Toggle Options Grid -->
+                <div class="options-grid">
+                    <label class="control-toggle">
+                        <input type="checkbox" id="chk-uppercase" checked>
+                        <span class="toggle-switch"></span>
+                        <span class="toggle-label">Uppercase (A-Z)</span>
+                    </label>
+
+                    <label class="control-toggle">
+                        <input type="checkbox" id="chk-lowercase" checked>
+                        <span class="toggle-switch"></span>
+                        <span class="toggle-label">Lowercase (a-z)</span>
+                    </label>
+
+                    <label class="control-toggle">
+                        <input type="checkbox" id="chk-numbers" checked>
+                        <span class="toggle-switch"></span>
+                        <span class="toggle-label">Numbers (0-9)</span>
+                    </label>
+
+                    <label class="control-toggle">
+                        <input type="checkbox" id="chk-symbols">
+                        <span class="toggle-switch"></span>
+                        <span class="toggle-label">Symbols (!@#$)</span>
+                    </label>
+                </div>
+
+                <!-- Advanced Settings Section -->
+                <div class="advanced-options">
+                    <label class="control-toggle advanced-toggle">
+                        <input type="checkbox" id="chk-exclude-similar">
+                        <span class="toggle-switch"></span>
+                        <span class="toggle-label">Exclude Similar Characters <small>(e.g., i, l, 1, L, o, 0)</small></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Main Interactive Action -->
+            <button id="generate-btn" class="primary-btn">
+                <span>Generate Password</span>
+                <i class="fa-solid fa-arrow-right-long"></i>
+            </button>
+        </main>
+
+        <!-- Dynamic Password History Block -->
+        <section class="history-card">
+            <div class="history-header">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent History</h3>
+                <button id="clear-history-btn" class="text-btn" title="Clear History">Clear</button>
+            </div>
+            <ul id="history-list" class="history-list">
+                <li class="empty-history-msg">No passwords generated yet.</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 CipherVault. Powered by Secure Cryptographic Randomness.</p>
+        </footer>
+    </div>
+
+    <!-- Frontend Functionality Script -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
